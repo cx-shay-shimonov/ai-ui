@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Söhne:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.6729 3.91287C16.8918 2.69392 18.8682 2.69392 20.0871 3.91287C21.3061 5.13182 21.3061 7.10813 20.0871 8.32708L8.14736 20.2668C7.75722 20.657 7.27421 20.9419 6.74482 21.0949L3.04545 22.0952C2.82546 22.1533 2.5906 22.0951 2.42209 21.9265C2.25357 21.758 2.19533 21.5232 2.25349 21.3032L3.25382 17.6038C3.40677 17.0744 3.69168 16.5914 4.08183 16.2013L15.6729 3.91287Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>New chat</span>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="chat-history">
+                    <div class="history-section">
+                        <span class="history-label">Today</span>
+                        <div class="history-item active">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>New conversation</span>
+                        </div>
+                    </div>
+                    <div class="history-section">
+                        <span class="history-label">Yesterday</span>
+                        <div class="history-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Building a React dashboard</span>
+                        </div>
+                        <div class="history-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Python script optimization</span>
+                        </div>
+                    </div>
+                    <div class="history-section">
+                        <span class="history-label">Previous 7 Days</span>
+                        <div class="history-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>API integration help</span>
+                        </div>
+                        <div class="history-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>CSS Grid layout questions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <span>U</span>
+                    </div>
+                    <span class="user-name">User</span>
+                    <svg class="dots-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="6" r="1.5" fill="currentColor"/>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                        <circle cx="12" cy="18" r="1.5" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="model-selector">
+                    <span>ChatGPT</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="logo-container">
+                        <div class="chatgpt-logo">
+                            <svg viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+                                <path d="M37.5324 16.8707C37.9808 15.5241 38.1363 14.0974 37.9886 12.6859C37.8409 11.2744 37.3934 9.91076 36.676 8.68622C35.6126 6.83404 33.9882 5.3676 32.0373 4.4985C30.0864 3.62941 27.9098 3.40259 25.8215 3.85078C24.8796 2.7893 23.7219 1.94125 22.4257 1.36341C21.1295 0.785575 19.7249 0.491269 18.3058 0.500528C16.1708 0.495061 14.0893 1.16803 12.3614 2.42214C10.6335 3.67624 9.34853 5.44666 8.6917 7.47815C7.30085 7.76286 5.98686 8.3414 4.8377 9.17505C3.68854 10.0087 2.73073 11.0782 2.02839 12.312C0.956464 14.1591 0.498905 16.2988 0.721698 18.4228C0.944492 20.5467 1.83612 22.5449 3.268 24.1293C2.81966 25.4759 2.66413 26.9026 2.81182 28.3141C2.95951 29.7256 3.40701 31.0892 4.12437 32.3138C5.18791 34.1659 6.8123 35.6322 8.76321 36.5013C10.7141 37.3704 12.8907 37.5973 14.9789 37.1492C15.9208 38.2107 17.0786 39.0587 18.3747 39.6366C19.6709 40.2144 21.0755 40.5087 22.4946 40.4995C24.6307 40.5054 26.7133 39.8321 28.4418 38.5772C30.1704 37.3223 31.4556 35.5506 32.1119 33.5179C33.5027 33.2332 34.8167 32.6547 35.9659 31.821C37.1151 30.9873 38.0729 29.9178 38.7752 28.684C39.8462 26.8371 40.3034 24.6979 40.0804 22.5765C39.8574 20.455 38.9659 18.459 37.5324 16.8707ZM22.4978 37.8849C20.7443 37.8874 19.0459 37.2733 17.6994 36.1501C17.7601 36.117 17.8666 36.0586 17.936 36.0161L25.9004 31.4156C26.1003 31.3019 26.2663 31.137 26.381 30.9378C26.4957 30.7386 26.5765 30.5124 26.5765 30.2825V19.0542L29.6759 20.8369C29.6936 20.8461 29.7088 20.8594 29.7234 20.8759C29.7376 20.8924 29.7477 20.9117 29.7527 20.9328V30.4278C29.7502 32.4149 28.9465 34.3207 27.5393 35.7279C26.132 37.1352 24.2263 37.8849 22.2392 37.8849H22.4978ZM6.39227 31.0064C5.51397 29.4888 5.19742 27.7107 5.49804 25.9832C5.55718 26.0187 5.66017 26.0835 5.72963 26.1267L13.7164 30.7273C13.9153 30.8418 14.1417 30.9023 14.3718 30.9023C14.6019 30.9023 14.8282 30.8418 15.0272 30.7273L24.731 25.1235V28.6889C24.7335 28.7131 24.7294 28.7372 24.722 28.7585C24.7086 28.7798 24.6919 28.7977 24.6644 28.8107L16.5981 33.4568C14.8883 34.4476 12.8819 34.7849 10.9455 34.4052C9.00913 33.7818 7.35363 32.5117 6.39227 31.0064ZM4.29707 13.6194C5.17156 12.0998 6.55279 10.9364 8.19885 10.3327C8.19885 10.4013 8.19142 10.5236 8.19142 10.6167V19.8167C8.18796 20.0456 8.24292 20.2706 8.35917 20.4692C8.47374 20.6678 8.64189 20.8328 8.84557 20.9464L18.5765 26.5765L15.477 28.3592C15.4575 28.3717 15.4355 28.3808 15.4161 28.3859C15.3943 28.391 15.3721 28.3919 15.3496 28.3886L7.29312 23.7169C5.58521 22.7241 4.33622 21.0667 3.82498 19.1267C3.31374 17.1866 3.58181 15.1267 4.29707 13.6194ZM31.955 20.0539L22.2424 14.4231L25.3419 12.6405C25.3614 12.628 25.3838 12.6189 25.4075 12.6138C25.4312 12.6087 25.4556 12.6078 25.4795 12.6111L33.536 17.2828C34.8175 18.0242 35.8612 19.1318 36.5105 20.4747C37.1442 21.8175 37.4089 23.3285 37.2516 24.8194C37.0556 26.3103 36.4486 27.7214 35.4895 28.8888C34.5304 30.0562 33.2696 30.9485 32.1472 31.4636V22.18C32.1502 21.9527 32.0925 21.7285 31.9802 21.5309C31.868 21.3333 31.7026 21.1693 31.955 20.0539ZM35.0758 15.0085C35.0166 14.9731 34.9137 14.9079 34.8859 14.8647L26.8838 10.2641C26.6849 10.1496 26.4585 10.0891 26.2284 10.0891C25.9983 10.0891 25.7720 10.1496 25.573 10.2641L15.8424 15.8679V12.3025C15.8399 12.2783 15.8449 12.2542 15.8568 12.2329C15.8687 12.2116 15.8869 12.1937 15.9094 12.1807L23.9893 7.53466C25.2729 6.79389 26.7419 6.44906 28.2186 6.54287C29.6953 6.63668 31.1107 7.16475 32.2928 8.06358C33.4749 8.9694 34.3715 10.2084 34.8747 11.6218C35.3779 13.0352 35.4562 14.5672 35.0758 15.0085ZM14.2424 21.9419L11.143 20.1592C11.1244 20.148 11.1074 20.1337 11.0928 20.1172C11.0806 20.1008 11.0713 20.0816 11.0651 20.0607V11.5656C11.0724 10.0765 11.5479 8.56887 12.3678 7.29851C13.1874 6.02815 14.3456 5.00679 15.7139 4.35655C17.0873 3.707 18.6129 3.45367 20.1328 3.62378C21.6527 3.79704 23.0847 4.38764 24.2649 5.31986C24.2041 5.35307 24.0985 5.41803 24.0283 5.45481L16.0639 10.0553C15.8666 10.169 15.7051 10.3339 15.5946 10.5331C15.4841 10.7323 15.3998 10.9585 15.3998 11.1887L14.2424 21.9419ZM15.8424 18.8587L20.2865 16.25L24.731 18.8587V24.0763L20.286 26.685L15.8424 24.0763V18.8587Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="welcome-title">How can I help you today?</h1>
+                    
+                    <div class="suggestion-grid">
+                        <div class="suggestion-card" onclick="sendSuggestion(this)">
+                            <div class="suggestion-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span>Create a content strategy</span>
+                            <p>for a new tech startup</p>
+                        </div>
+                        <div class="suggestion-card" onclick="sendSuggestion(this)">
+                            <div class="suggestion-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span>Plan a trip</span>
+                            <p>to explore the local area</p>
+                        </div>
+                        <div class="suggestion-card" onclick="sendSuggestion(this)">
+                            <div class="suggestion-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span>Write a Python script</span>
+                            <p>to automate data analysis</p>
+                        </div>
+                        <div class="suggestion-card" onclick="sendSuggestion(this)">
+                            <div class="suggestion-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15849 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="17" r="1" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <span>Help me debug</span>
+                            <p>my code issue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Message ChatGPT" 
+                            rows="1"
+                            autofocus
+                        ></textarea>
+                        <div class="input-actions">
+                            <button class="attach-btn" title="Attach file">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M21.44 11.05L12.25 20.24C11.1242 21.3658 9.59718 21.9983 8.005 21.9983C6.41282 21.9983 4.88584 21.3658 3.76 20.24C2.63416 19.1142 2.00166 17.5872 2.00166 15.995C2.00166 14.4028 2.63416 12.8758 3.76 11.75L12.33 3.18C13.0806 2.42975 14.0991 2.00129 15.1615 2.00129C16.2239 2.00129 17.2424 2.42975 17.993 3.18C18.7432 3.93063 19.1717 4.94912 19.1717 6.0115C19.1717 7.07388 18.7432 8.09237 17.993 8.843L9.41 17.41C9.03472 17.7853 8.52573 17.9961 7.99558 17.9961C7.46543 17.9961 6.95644 17.7853 6.58116 17.41C6.20588 17.0347 5.99504 16.5257 5.99504 15.9956C5.99504 15.4654 6.20588 14.9564 6.58116 14.5812L15.07 6.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <button class="send-btn" id="sendBtn" disabled>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p class="disclaimer">ChatGPT can make mistakes. Check important info.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

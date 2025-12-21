@@ -1,5 +1,24 @@
-/* CSS Variables */
+/* CSS Variables - Light Theme (Default) */
 :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f7f8;
+    --bg-tertiary: #ececec;
+    --bg-hover: #e0e0e0;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --text-tertiary: #8e8e8e;
+    --accent-color: #10a37f;
+    --accent-hover: #0e8c6d;
+    --border-color: #d9d9d9;
+    --sidebar-width: 260px;
+    --input-bg: #f4f4f4;
+    --message-user-bg: #e8e8e8;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
     --bg-primary: #212121;
     --bg-secondary: #171717;
     --bg-tertiary: #2f2f2f;
@@ -10,11 +29,8 @@
     --accent-color: #10a37f;
     --accent-hover: #0e8c6d;
     --border-color: #424242;
-    --sidebar-width: 260px;
     --input-bg: #2f2f2f;
     --message-user-bg: #2f2f2f;
-    --transition-fast: 0.15s ease;
-    --transition-normal: 0.25s ease;
 }
 
 /* Reset & Base */
@@ -320,6 +336,74 @@ body {
     color: var(--text-tertiary);
 }
 
+/* Theme Toggle */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: auto;
+    padding: 6px;
+    border-radius: 8px;
+    transition: background-color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.theme-toggle input {
+    display: none;
+}
+
+.theme-toggle-slider {
+    width: 44px;
+    height: 24px;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    position: relative;
+    transition: background-color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.theme-toggle-slider::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background-color: var(--text-primary);
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform var(--transition-fast);
+}
+
+.theme-toggle input:checked + .theme-toggle-slider::after {
+    transform: translateX(20px);
+}
+
+.theme-toggle input:checked + .theme-toggle-slider {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+    color: var(--text-secondary);
+    z-index: 0;
+}
+
+.theme-toggle input:checked + .theme-toggle-slider .icon-sun {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.theme-toggle input:checked + .theme-toggle-slider .icon-moon {
+    color: white;
+}
+
 /* Chat Container */
 .chat-container {
     flex: 1;
@@ -502,6 +586,15 @@ body {
     color: var(--text-primary);
 }
 
+/* RTL Support for Hebrew, Arabic, etc. */
+.message-bubble[dir="rtl"] {
+    text-align: right;
+}
+
+.message-bubble[dir="ltr"] {
+    text-align: left;
+}
+
 .message.user .message-bubble {
     background-color: var(--message-user-bg);
     padding: 12px 18px;
@@ -627,6 +720,15 @@ body {
 
 .input-wrapper textarea::placeholder {
     color: var(--text-tertiary);
+}
+
+/* RTL Support for input */
+.input-wrapper textarea[dir="rtl"] {
+    text-align: right;
+}
+
+.input-wrapper textarea[dir="ltr"] {
+    text-align: left;
 }
 
 .input-actions {

@@ -7,6 +7,7 @@ const chatContainer = document.getElementById('chatContainer');
 const welcomeScreen = document.getElementById('welcomeScreen');
 const messagesContainer = document.getElementById('messagesContainer');
 const newChatBtn = document.querySelector('.new-chat-btn');
+const darkModeToggle = document.getElementById('darkModeToggle');
 
 // State
 let isTyping = false;
@@ -25,6 +26,32 @@ const BACKGROUND_CONFIG = {
 function init() {
     setupEventListeners();
     autoResizeTextarea();
+    initTheme();
+}
+
+// Initialize theme from localStorage
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const isDark = savedTheme === 'dark' || savedTheme === null; // Default to dark
+    
+    darkModeToggle.checked = isDark;
+    applyTheme(isDark);
+}
+
+// Apply theme
+function applyTheme(isDark) {
+    if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+    }
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+
+// Toggle theme
+function toggleTheme() {
+    const isDark = darkModeToggle.checked;
+    applyTheme(isDark);
 }
 
 // Event Listeners
@@ -42,6 +69,9 @@ function setupEventListeners() {
     // New chat button
     newChatBtn.addEventListener('click', startNewChat);
 
+    // Theme toggle
+    darkModeToggle.addEventListener('change', toggleTheme);
+
     // History items
     document.querySelectorAll('.history-item').forEach(item => {
         item.addEventListener('click', () => selectHistoryItem(item));
@@ -57,6 +87,8 @@ function toggleSidebar() {
 function handleInputChange() {
     autoResizeTextarea();
     updateSendButton();
+    // Auto-detect RTL for input
+    messageInput.dir = getTextDirection(messageInput.value);
 }
 
 // Auto-resize textarea
@@ -126,6 +158,9 @@ function addMessage(content, role) {
     const message = document.createElement('div');
     message.className = `message ${role}`;
     
+    // Detect text direction for RTL support (Hebrew, Arabic, etc.)
+    const textDir = getTextDirection(content);
+    
     const avatarContent = role === 'user' 
         ? '<span>U</span>' 
         : `<svg viewBox="0 0 41 41" fill="none" width="20" height="20">
@@ -137,7 +172,7 @@ function addMessage(content, role) {
             ${avatarContent}
         </div>
         <div class="message-content">
-            <div class="message-bubble">${escapeHtml(content)}</div>
+            <div class="message-bubble" dir="${textDir}">${escapeHtml(content)}</div>
         </div>
     `;
 
@@ -236,6 +271,8 @@ async function getAIResponse(userMessage) {
                         const parsed = JSON.parse(data);
                         if (parsed.content) {
                             fullResponse += parsed.content;
+                            // Update direction based on content for RTL support
+                            bubbleEl.dir = getTextDirection(fullResponse);
                             bubbleEl.innerHTML = formatMessage(fullResponse);
                             scrollToBottom();
                         }
@@ -459,6 +496,17 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+// Detect if text is RTL (Hebrew, Arabic, Persian, etc.)
+function isRTL(text) {
+    const rtlPattern = /[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+    return rtlPattern.test(text);
+}
+
+// Get text direction
+function getTextDirection(text) {
+    return isRTL(text) ? 'rtl' : 'ltr';
 }
 
 // Make sendSuggestion globally accessible

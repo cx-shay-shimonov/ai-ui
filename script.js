@@ -136,13 +136,14 @@ function sendMessage() {
     autoResizeTextarea();
     updateSendButton();
 
-    // Get AI response from OpenAI
-    getAIResponse(message).then(() => {
-        // Generate background after response is complete
-        if (shouldGenerate) {
-            generateBackground();
-        }
-    });
+    // Start background generation IMMEDIATELY (in parallel with AI response)
+    // Use the user's message as context - don't wait for AI response
+    if (shouldGenerate) {
+        generateBackgroundEarly(message);
+    }
+
+    // Get AI response from OpenAI (runs in parallel)
+    getAIResponse(message);
 }
 
 // Send suggestion
@@ -343,7 +344,60 @@ function shouldGenerateBackground(userMessage) {
     return false;
 }
 
-// Generate and apply background image
+// Generate background EARLY - using user message immediately (parallel with AI response)
+async function generateBackgroundEarly(userMessage) {
+    if (isGeneratingBackground) return;
+    
+    isGeneratingBackground = true;
+    console.log('🎨 Generating background EARLY based on user message...');
+    
+    // Show loading indicator
+    showBackgroundLoading();
+    
+    try {
+        // Use user message + any existing conversation for context
+        // Don't wait for AI response - start immediately
+        let context = `User's current message: ${userMessage}`;
+        
+        // Add previous context if available
+        if (conversationHistory.length > 1) {
+            const previousMessages = conversationHistory.slice(-4, -1);
+            const prevContext = previousMessages
+                .map(m => `${m.role}: ${m.content}`)
+                .join('\n');
+            context = `Previous conversation:\n${prevContext}\n\nUser's current message: ${userMessage}`;
+        }
+        
+        const response = await fetch('/api/generate-background', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                conversationContext: context
+            })
+        });
+        
+        if (!response.ok) {
+            throw new Error('Failed to generate background');
+        }
+        
+        const data = await response.json();
+        
+        if (data.imageUrl) {
+            applyBackground(data.imageUrl);
+            console.log('✅ Background applied:', data.prompt);
+        }
+        
+    } catch (error) {
+        console.error('Background generation failed:', error);
+    } finally {
+        isGeneratingBackground = false;
+        hideBackgroundLoading();
+    }
+}
+
+// Generate and apply background image (legacy - uses full conversation)
 async function generateBackground() {
     if (isGeneratingBackground || conversationHistory.length < 2) return;
     

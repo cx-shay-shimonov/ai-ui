@@ -1,36 +1,36 @@
 /* CSS Variables - Light Theme (Default) */
 :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f7f7f8;
-    --bg-tertiary: #ececec;
-    --bg-hover: #e0e0e0;
-    --text-primary: #1a1a1a;
-    --text-secondary: #5a5a5a;
-    --text-tertiary: #8e8e8e;
-    --accent-color: #10a37f;
-    --accent-hover: #0e8c6d;
-    --border-color: #d9d9d9;
+    --bg-primary: #fafbfc;
+    --bg-secondary: #eef2f7;
+    --bg-tertiary: #dfe6ed;
+    --bg-hover: #c8d4e0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #64748b;
+    --accent-color: #0ea572;
+    --accent-hover: #059669;
+    --border-color: #cbd5e1;
     --sidebar-width: 260px;
-    --input-bg: #f4f4f4;
-    --message-user-bg: #e8e8e8;
+    --input-bg: #e2e8f0;
+    --message-user-bg: #dbeafe;
     --transition-fast: 0.15s ease;
     --transition-normal: 0.25s ease;
 }
 
-/* Dark Theme */
+/* Dark Theme - Vivid */
 [data-theme="dark"] {
-    --bg-primary: #212121;
-    --bg-secondary: #171717;
-    --bg-tertiary: #2f2f2f;
-    --bg-hover: #3d3d3d;
-    --text-primary: #ececec;
-    --text-secondary: #b4b4b4;
-    --text-tertiary: #8e8e8e;
-    --accent-color: #10a37f;
-    --accent-hover: #0e8c6d;
-    --border-color: #424242;
-    --input-bg: #2f2f2f;
-    --message-user-bg: #2f2f2f;
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #12121f;
+    --bg-tertiary: #1e1e2e;
+    --bg-hover: #2a2a3d;
+    --text-primary: #f1f5f9;
+    --text-secondary: #a5b4c8;
+    --text-tertiary: #6b7a8f;
+    --accent-color: #22d3a0;
+    --accent-hover: #10b981;
+    --border-color: #334155;
+    --input-bg: #1e293b;
+    --message-user-bg: #1e3a5f;
 }
 
 /* Reset & Base */
@@ -248,7 +248,7 @@ body {
 }
 
 .main-content.has-background::before {
-    opacity: 0.15;
+    opacity: 0.7;
 }
 
 /* Ensure content is above background */

@@ -76,7 +76,7 @@ app.post('/api/generate-background', async (req, res) => {
             messages: [
                 {
                     role: 'system',
-                    content: `You are an expert at creating DALL-E image prompts. Based on the conversation context provided, create a single, atmospheric image prompt that captures the mood and theme of the discussion. The image should work well as a subtle, dark background for a chat interface. Keep it abstract, moody, and atmospheric. Output ONLY the image prompt, nothing else. Make it artistic and evocative. Add "dark, moody, atmospheric, abstract, subtle" to ensure it works as a background.`
+                    content: `You are an expert at creating DALL-E image prompts. Based on the conversation context provided, create a single, visually stunning image prompt that captures the mood and theme of the discussion. The image should be VIVID, COLORFUL, and STRIKING - with rich, saturated colors and dramatic visual impact. Output ONLY the image prompt, nothing else. Make it artistic, bold, and memorable. Add "vivid colors, dramatic lighting, high contrast, vibrant, cinematic, artistic, visually striking" to ensure maximum visual impact.`
                 },
                 {
                     role: 'user',

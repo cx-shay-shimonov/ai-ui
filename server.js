@@ -70,9 +70,13 @@ app.post('/api/generate-background', async (req, res) => {
             return res.status(400).json({ error: 'Conversation context is required' });
         }
 
+        const modelName = 'gpt';
+        const modelVersion = '4o-mini';
+        const model = `${modelName}-${modelVersion}`;
         // First, ask GPT to create an image prompt based on the conversation
         const promptResponse = await openai.chat.completions.create({
-            model: 'gpt-4o-mini',
+            // model: 'gpt-4o-mini',
+            model: model,
             messages: [
                 {
                     role: 'system',

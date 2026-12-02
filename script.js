@@ -14,6 +14,8 @@ let isTyping = false;
 let conversationHistory = [];
 let messageCount = 0;
 let isGeneratingBackground = false;
+let autoScrollEnabled = true;
+let userScrolledManually = false;
 
 // Config for background generation
 const BACKGROUND_CONFIG = {
@@ -72,6 +74,11 @@ function setupEventListeners() {
     // Theme toggle
     darkModeToggle.addEventListener('change', toggleTheme);
 
+    // Scroll detection - disable auto-scroll when user scrolls manually
+    chatContainer.addEventListener('scroll', handleUserScroll);
+    chatContainer.addEventListener('wheel', () => { userScrolledManually = true; });
+    chatContainer.addEventListener('touchmove', () => { userScrolledManually = true; });
+
     // History items
     document.querySelectorAll('.history-item').forEach(item => {
         item.addEventListener('click', () => selectHistoryItem(item));
@@ -117,6 +124,9 @@ function handleKeyDown(e) {
 function sendMessage() {
     const message = messageInput.value.trim();
     if (!message || isTyping) return;
+
+    // Reset auto-scroll for new conversation turn
+    resetAutoScroll();
 
     // Hide welcome screen
     welcomeScreen.classList.add('hidden');
@@ -178,7 +188,8 @@ function addMessage(content, role) {
     `;
 
     messagesContainer.appendChild(message);
-    scrollToBottom();
+    // Force scroll for user messages, respect user scroll for others
+    scrollToBottom(role === 'user');
 }
 
 // Add typing indicator
@@ -540,9 +551,32 @@ function selectHistoryItem(item) {
     // In a real app, this would load the conversation
 }
 
-// Scroll to bottom of chat
-function scrollToBottom() {
-    chatContainer.scrollTop = chatContainer.scrollHeight;
+// Handle user scroll - detect if user scrolled away from bottom
+function handleUserScroll() {
+    if (!userScrolledManually) return;
+    
+    const threshold = 100; // pixels from bottom
+    const isAtBottom = chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight < threshold;
+    
+    // If user scrolled back to bottom, re-enable auto-scroll
+    if (isAtBottom) {
+        autoScrollEnabled = true;
+    } else {
+        autoScrollEnabled = false;
+    }
+}
+
+// Scroll to bottom of chat (respects user scroll)
+function scrollToBottom(force = false) {
+    if (force || autoScrollEnabled) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+}
+
+// Reset auto-scroll for new message
+function resetAutoScroll() {
+    autoScrollEnabled = true;
+    userScrolledManually = false;
 }
 
 // Escape HTML to prevent XSS
